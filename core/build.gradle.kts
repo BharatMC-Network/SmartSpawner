@@ -32,7 +32,7 @@ dependencies {
     compileOnly("su.nightexpress.nightcore:main:2.16.2")
     compileOnly("com.github.Gypopo:EconomyShopGUI-API:1.10.1")
     compileOnly("world.bentobox:bentobox:3.17.0")
-    compileOnly("dev.aurelium:auraskills-api-bukkit:2.3.12")
+    compileOnly("dev.aurelium:auraskills-api-bukkit:2.4.1")
     compileOnly("pl.minecodes.plots:plugin-api:4.6.2")
     compileOnly("fr.maxlego08.shop:zshop-api:3.3.4")
     compileOnly("fr.maxlego08.menu:zmenu-api:1.1.1.5")
