@@ -46,7 +46,12 @@ dependencies {
     }
 
     compileOnly("io.lumine:Mythic-Dist:5.12.1")
-    compileOnly("com.iridium:IridiumSkyblock:4.1.4")
+    val iridiumLocalJar = file("${System.getProperty("user.home")}/.m2/repository/com/iridium/IridiumSkyblock/4.1.4/IridiumSkyblock-4.1.4.jar")
+    if (iridiumLocalJar.exists()) {
+        compileOnly(files(iridiumLocalJar))
+    } else {
+        compileOnly("com.iridium:IridiumSkyblock:4.1.4")
+    }
 
     implementation(platform("com.intellectualsites.bom:bom-newest:1.56"))
     compileOnly("com.intellectualsites.plotsquared:plotsquared-core")
