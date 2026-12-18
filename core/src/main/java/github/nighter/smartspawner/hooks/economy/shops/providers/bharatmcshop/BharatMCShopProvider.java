@@ -35,7 +35,7 @@ public class BharatMCShopProvider implements ShopProvider {
             }
         }
 
-        if (targetPlugin != null) {
+        if (targetPlugin != null && targetPlugin.isEnabled()) {
             try {
                 // Use reflection to find getPrice(Material) method
                 getPriceMethod = targetPlugin.getClass().getMethod("getPrice", Material.class);

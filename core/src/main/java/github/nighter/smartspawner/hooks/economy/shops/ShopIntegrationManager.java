@@ -4,7 +4,7 @@ import github.nighter.smartspawner.SmartSpawner;
 import github.nighter.smartspawner.hooks.economy.shops.providers.ShopProvider;
 import github.nighter.smartspawner.hooks.economy.shops.providers.economyshopgui.EconomyShopGUIProvider;
 import github.nighter.smartspawner.hooks.economy.shops.providers.economyshopgui.ESGUICompatibilityHandler;
-import github.nighter.smartspawner.hooks.economy.shops.providers.excellentshop.ExcellentShopProvider;
+
 import github.nighter.smartspawner.hooks.economy.shops.providers.shopguiplus.ShopGuiPlusProvider;
 import github.nighter.smartspawner.hooks.economy.shops.providers.shopguiplus.SpawnerHook;
 import github.nighter.smartspawner.hooks.economy.shops.providers.zshop.ZShopProvider;
@@ -45,12 +45,8 @@ public class ShopIntegrationManager {
                 plugin.getLogger().info("Successfully loaded preferred shop plugin: " + configuredShop);
                 return;
             } else {
-                plugin.getLogger().warning("Preferred shop plugin '" + configuredShop + "' could not be loaded.");
-                plugin.getLogger().info("Available plugins: " + String.join(", ", 
-                    java.util.Arrays.stream(plugin.getServer().getPluginManager().getPlugins())
-                        .map(org.bukkit.plugin.Plugin::getName)
-                        .toArray(String[]::new)));
-                plugin.getLogger().info("Falling back to auto-detection...");
+                plugin.debug("Preferred shop plugin '" + configuredShop + "' could not be loaded yet.");
+                plugin.debug("Falling back to auto-detection...");
             }
         }
 
@@ -89,8 +85,12 @@ public class ShopIntegrationManager {
         }
 
         // registerProviderIfAvailable("ZShop", () -> new ZShopProvider(plugin));
-        registerProviderIfAvailable("ExcellentShop", () -> new ExcellentShopProvider(plugin));
-        registerProviderIfAvailable("BharatMC-Shop", () -> new BharatMCShopProvider(plugin));
+
+        if (isPluginAvailable("BharatMC-Shop")) {
+            registerProviderIfAvailable("BharatMC-Shop", () -> new BharatMCShopProvider(plugin));
+        } else if (isPluginAvailable("BharatMC-Sell")) {
+            registerProviderIfAvailable("BharatMC-Sell", () -> new BharatMCShopProvider(plugin));
+        }
     }
 
     private boolean tryRegisterSpecificProvider(String providerName) {
@@ -135,12 +135,7 @@ public class ShopIntegrationManager {
                         return !availableProviders.isEmpty();
                     }
                     break;
-                case "excellentshop":
-                    if (isPluginAvailable("ExcellentShop")) {
-                        registerProviderIfAvailable("ExcellentShop", () -> new ExcellentShopProvider(plugin));
-                        return !availableProviders.isEmpty();
-                    }
-                    break;
+
                 case "bharatmc-shop":
                 case "bharatmc-sell":
                 case "bharatmcshop":
@@ -175,7 +170,7 @@ public class ShopIntegrationManager {
             }
         }
 
-        return true;
+        return targetPlugin != null && targetPlugin.isEnabled();
     }
 
     private void registerProviderIfAvailable(String providerName, Supplier<ShopProvider> providerSupplier) {
