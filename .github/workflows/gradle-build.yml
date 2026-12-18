@@ -26,7 +26,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       packages: write
       pull-requests: write
 
@@ -84,6 +84,28 @@ jobs:
           path: core/build/libs/SmartSpawner-${{ steps.extract_version.outputs.version }}.jar
           retention-days: 90
           if-no-files-found: error
+
+      - name: Prepare Release Assets & Checksum
+        id: rel
+        run: |
+          JAR="core/build/libs/SmartSpawner-${{ steps.extract_version.outputs.version }}.jar"
+          test -f "$JAR"
+          sha256sum "$JAR" > "${JAR}.sha256"
+          TS=$(date +'%Y.%m.%d-%H%M')
+          echo "jar=$JAR" >> $GITHUB_OUTPUT
+          echo "sha=${JAR}.sha256" >> $GITHUB_OUTPUT
+          echo "tag=v${{ steps.extract_version.outputs.version }}-${TS}-${{ steps.extract_version.outputs.commit_sha_short }}" >> $GITHUB_OUTPUT
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          name: SmartSpawner (${{ steps.rel.outputs.tag }})
+          body: "Automated build from `${{ github.sha }}` on `${{ github.ref_name }}`."
+          files: |
+            ${{ steps.rel.outputs.jar }}
+            ${{ steps.rel.outputs.sha }}
 
       - name: Upload API JAR
         uses: actions/upload-artifact@v4
