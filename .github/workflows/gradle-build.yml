@@ -62,6 +62,11 @@ jobs:
           echo "commit_sha_short=$COMMIT_SHA_SHORT" >> $GITHUB_OUTPUT
           echo "Version: $VERSION (Commit: $COMMIT_SHA_SHORT)"
 
+      - name: Install IridiumSkyblock 4.1.4 into local Maven repo
+        run: |
+          curl -fsSL https://github.com/Iridium-Development/IridiumSkyblock/releases/download/4.1.4/IridiumSkyblock-4.1.4.jar -o /tmp/IridiumSkyblock-4.1.4.jar
+          mvn -B install:install-file -Dfile=/tmp/IridiumSkyblock-4.1.4.jar -DgroupId=com.iridium -DartifactId=IridiumSkyblock -Dversion=4.1.4 -Dpackaging=jar
+
       - name: Build with Gradle
         run: ./gradlew build --no-daemon --stacktrace
 

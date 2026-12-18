@@ -50,6 +50,7 @@ allprojects {
             name = "nightexpress-releases"
             url = uri("https://repo.nightexpressdev.com/releases")
         }
+        mavenLocal()
         maven {
             name = "iridiumdevelopment"
             url = uri("https://nexus.iridiumdevelopment.net/repository/maven-releases/")
