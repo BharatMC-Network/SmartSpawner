@@ -29,6 +29,7 @@ public class IntegrationManager {
     private boolean hasLands = false;
     private boolean hasWorldGuard = false;
     private boolean hasGriefPrevention = false;
+    private boolean hasBharatLands = false;
     private boolean hasSuperiorSkyblock2 = false;
     private boolean hasBentoBox = false;
     private boolean hasSimpleClaimSystem = false;
@@ -74,6 +75,11 @@ public class IntegrationManager {
                 return true;
             }
             return false;
+        }, true);
+
+        hasBharatLands = checkPlugin("BharatLands", () -> {
+            Plugin bharatLandsPlugin = Bukkit.getPluginManager().getPlugin("BharatLands");
+            return bharatLandsPlugin != null && bharatLandsPlugin.isEnabled();
         }, true);
 
         hasTowny = checkPlugin("Towny", () -> {

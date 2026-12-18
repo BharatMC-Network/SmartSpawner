@@ -17,6 +17,7 @@ public class CheckOpenMenu {
             return false;
         if (integrationManager.isHasWorldGuard() && !WorldGuard.canPlayerInteractInRegion(player, location)) return false;
         if (integrationManager.isHasLands() && !Lands.CanPlayerInteractContainer(player, location)) return false;
+        if (integrationManager.isHasBharatLands() && !BharatLandsHook.canPlayerOpenMenu(player, location)) return false;
         if (integrationManager.isHasTowny() && !Towny.canPlayerInteractSpawner(player, location)) return false;
         if (integrationManager.isHasSuperiorSkyblock2() && SuperiorSkyblock2.canPlayerOpenMenu(player, location)) return false;
         if (integrationManager.isHasBentoBox() && !BentoBoxAPI.canPlayerOpenMenu(player, location)) return false;

@@ -17,6 +17,7 @@ public class CheckBreakBlock {
         if (integrationManager.isHasGriefPrevention() && !GriefPrevention.canPlayerBreakClaimBlock(player, location)) return false;
         if (integrationManager.isHasWorldGuard() && !WorldGuard.canPlayerBreakBlockInRegion(player, location)) return false;
         if (integrationManager.isHasLands() && !Lands.canPlayerBreakClaimBlock(player, location)) return false;
+        if (integrationManager.isHasBharatLands() && !BharatLandsHook.canPlayerBreakBlock(player, location)) return false;
         if (integrationManager.isHasTowny() && !Towny.canPlayerInteractSpawner(player, location)) return false;
         if (integrationManager.isHasSimpleClaimSystem() && !SimpleClaimSystem.canPlayerBreakClaimBlock(player, location)) return false;
         if (integrationManager.isHasSimpleClaimSystem2() && !SimpleClaimSystem2.canPlayerBreakClaimBlock(player, location)) return false;

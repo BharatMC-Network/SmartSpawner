@@ -26,6 +26,10 @@ dependencies:
       required: false
       join-classpath: true
     # Shop Plugins
+    BharatMC-Shop:
+      load: AFTER
+      required: false
+      join-classpath: true
     EconomyShopGUI:
       load: AFTER
       required: false
@@ -63,6 +67,10 @@ dependencies:
       required: false
       join-classpath: true
     Lands:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    BharatLands:
       load: BEFORE
       required: false
       join-classpath: true

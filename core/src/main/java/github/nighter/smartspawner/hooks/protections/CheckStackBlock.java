@@ -17,6 +17,7 @@ public class CheckStackBlock {
             return false;
         if (integrationManager.isHasWorldGuard() && !WorldGuard.canPlayerStackBlockInRegion(player, location)) return false;
         if (integrationManager.isHasLands() && !Lands.canPlayerStackClaimBlock(player, location)) return false;
+        if (integrationManager.isHasBharatLands() && !BharatLandsHook.canPlayerStackBlock(player, location)) return false;
         if (integrationManager.isHasTowny() && !Towny.canPlayerInteractSpawner(player, location)) return false;
         if (integrationManager.isHasSuperiorSkyblock2() && SuperiorSkyblock2.canPlayerStackBlock(player, location)) return false;
         if (integrationManager.isHasBentoBox() && !BentoBoxAPI.canPlayerStackBlock(player, location)) return false;
